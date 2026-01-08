@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTier } from '../context/TierContext';
 import { api } from '../services/api';
 import { UserPlus } from 'lucide-react';
 
@@ -9,6 +10,7 @@ export default function Signup() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const { login } = useAuth();
+    const { resetTierForNewUser } = useTier();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -17,6 +19,8 @@ export default function Signup() {
         setLoading(true);
         try {
             const data = await api.register(formData);
+            // Reset tier to FREE for new users
+            resetTierForNewUser();
             login(data.user, data.token);
             navigate('/my-bonds');
         } catch (err) {

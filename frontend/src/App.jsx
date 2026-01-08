@@ -8,6 +8,7 @@ import Profile from './pages/Profile';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { TierProvider } from './context/TierContext';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -18,6 +19,7 @@ function App() {
   return (
     <Router>
       <AuthProvider>
+        <TierProvider>
         <Routes>
           <Route path="/" element={<RootLayout />}>
             <Route index element={<Home />} />
@@ -45,6 +47,7 @@ function App() {
             <Route path="signup" element={<Signup />} />
           </Route>
         </Routes>
+        </TierProvider>
       </AuthProvider>
     </Router>
   );

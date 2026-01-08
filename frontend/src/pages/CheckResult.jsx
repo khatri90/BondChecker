@@ -1,21 +1,24 @@
 import React, { useState } from 'react';
-import { Search, ShieldCheck, AlertCircle, Check } from 'lucide-react';
+import { Search, ShieldCheck, AlertCircle } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function CheckResult() {
     const [bondNumbers, setBondNumbers] = useState('');
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
     const handleCheck = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setError(null);
+        setResults(null);
         try {
-            // API call to check results
             const data = await api.checkResults(bondNumbers);
             setResults(data);
-        } catch (error) {
-            console.error("Check failed", error);
+        } catch (err) {
+            setError('Failed to check results. Please try again.');
+            console.error("Check failed", err);
         } finally {
             setLoading(false);
         }
@@ -60,6 +63,14 @@ export default function CheckResult() {
                 </div>
             </div>
 
+            {/* Error Message */}
+            {error && (
+                <div className="mt-6 bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3">
+                    <AlertCircle className="w-5 h-5 text-red-500" />
+                    <span className="text-red-700">{error}</span>
+                </div>
+            )}
+
             {/* Results Section */}
             {results && (
                 <div className="mt-12 space-y-6 animate-fade-in-up">
@@ -85,7 +96,15 @@ export default function CheckResult() {
                                     <div>
                                         <div className="font-mono text-lg font-bold text-gray-900">{result.number}</div>
                                         {result.status === 'win' && (
-                                            <div className="text-sm text-emerald-700 font-medium">Winner! {result.amount} PKR - {result.draw}</div>
+                                            <>
+                                                <div className="text-sm text-emerald-700 font-medium">
+                                                    Winner! {result.amount} PKR - {result.rank}
+                                                </div>
+                                                <div className="text-xs text-emerald-600 mt-0.5">
+                                                    {result.draw_month && <span>{result.draw_month}</span>}
+                                                    {result.city && <span> - {result.city}</span>}
+                                                </div>
+                                            </>
                                         )}
                                         {result.status === 'loss' && (
                                             <div className="text-sm text-gray-500">Better luck next time</div>

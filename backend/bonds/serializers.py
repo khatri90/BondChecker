@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
-from .models import Bond, Draw, WinningNumber
+from .models import Bond, Draw, WinningNumber, SearchHistory
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
@@ -44,9 +44,16 @@ class BondSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
 
 class WinningNumberSerializer(serializers.ModelSerializer):
-    draw_date = serializers.DateField(source='draw.draw_date', read_only=True)
-    draw_number = serializers.CharField(source='draw.draw_number', read_only=True)
+    draw_date = serializers.DateField(source='draw.date', read_only=True)
+    draw_number = serializers.CharField(source='draw.number', read_only=True)
 
     class Meta:
         model = WinningNumber
         fields = ['bond_number', 'prize_rank', 'prize_amount', 'draw_date', 'draw_number']
+
+
+class SearchHistorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SearchHistory
+        fields = ['id', 'searched_numbers', 'total_checked', 'wins_found', 'results_data', 'searched_at']
+        read_only_fields = ['id', 'searched_at']

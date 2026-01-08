@@ -60,8 +60,35 @@ export const api = {
 
     // Results (Public)
     checkResults: async (numbers) => {
-        const response = await fetch(`${API_BASE_URL}/results/check/?numbers=${numbers}`);
+        const response = await fetch(`${API_BASE_URL}/results/check/?numbers=${encodeURIComponent(numbers)}`, {
+            headers: getHeaders(),
+        });
         if (!response.ok) throw new Error('Failed to check results');
+        return response.json();
+    },
+
+    // History (Authenticated)
+    getHistory: async () => {
+        const response = await fetch(`${API_BASE_URL}/history/`, { headers: getHeaders() });
+        if (!response.ok) throw new Error('Failed to fetch history');
+        return response.json();
+    },
+
+    deleteHistoryItem: async (id) => {
+        const response = await fetch(`${API_BASE_URL}/history/${id}/`, {
+            method: 'DELETE',
+            headers: getHeaders(),
+        });
+        if (!response.ok) throw new Error('Failed to delete history item');
+        return true;
+    },
+
+    clearHistory: async () => {
+        const response = await fetch(`${API_BASE_URL}/history/clear/`, {
+            method: 'DELETE',
+            headers: getHeaders(),
+        });
+        if (!response.ok) throw new Error('Failed to clear history');
         return response.json();
     },
 

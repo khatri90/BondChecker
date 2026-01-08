@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\PMLS\\\\OneDrive\\\\Desktop\\\\Bond\\\\frontend\" /B)",
+      "Bash(findstr:*)",
+      "Bash(python manage.py makemigrations:*)",
+      "Bash(python manage.py migrate:*)",
+      "Bash(python manage.py check:*)",
+      "WebFetch(domain:savings.gov.pk)"
+    ]
+  }
+}
